@@ -18,15 +18,15 @@ Build forms in a drag-and-drop builder, publish them as shareable live events (e
 
 ## Screenshots
 
-> _Screenshots coming soon — drop images into `docs/screenshots/` and they'll render below._
+![Pulse landing page](docs/screenshots/landing.png)
 
-| Builder | Live analytics |
+| Form builder | Live analytics |
 | --- | --- |
-| ![Drag-and-drop form builder](docs/screenshots/builder.png) | ![Real-time analytics dashboard](docs/screenshots/analytics.png) |
-
-| Public respondent view | Event management |
-| --- | --- |
-| ![Public form](docs/screenshots/respondent.png) | ![Events list](docs/screenshots/events.png) |
+| ![Drag-and-drop form builder with question palette and inspector](docs/screenshots/builder.png) | ![Real-time analytics: KPIs, response timeline, drop-off funnel, active-now counter](docs/screenshots/analytics.png) |
+| **Workspace dashboard** | **Event detail** |
+| ![Dashboard with KPI cards and recent activity](docs/screenshots/dashboard.png) | ![Event detail with public link, QR code, and lifecycle controls](docs/screenshots/event.png) |
+| **Responses + CSV export** | |
+| ![Responses table with per-question columns and CSV export](docs/screenshots/responses.png) | |
 
 ---
 
