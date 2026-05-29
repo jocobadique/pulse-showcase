@@ -10,7 +10,7 @@
 
 Build forms in a drag-and-drop builder, publish them as shareable live events (each with its own link and QR code), collect responses from anyone, and watch the results update in real time. No refresh, no waiting.
 
-> **Note on this repository.** This is the public showcase for Pulse — documentation, architecture notes, and screenshots. The application source code is kept in a private repository. If you're a hiring manager or engineer who'd like a walkthrough or access, badiquejoco@gmail.com
+> **Note on this repository.** This is the public showcase for Pulse — documentation, architecture notes, and screenshots. The application source code is kept in a private repository. If you're a hiring manager or engineer who'd like a walkthrough or access, [reach out](#contact).
 
 🔗 **Live app:** https://pulse-jocobadique.vercel.app/ · **Free to use right now.**
 
