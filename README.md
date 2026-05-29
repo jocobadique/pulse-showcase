@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="docs/pulse-logo.png" alt="Pulse logo" width="96" height="96" />
+
 # Pulse
 
 **A production-grade survey platform — build a form, publish it as a live event, and watch responses land on a real-time analytics dashboard.**
+
+</div>
 
 Build forms in a drag-and-drop builder, publish them as shareable live events (each with its own link and QR code), collect responses from anyone, and watch the results update in real time. No refresh, no waiting.
 
