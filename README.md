@@ -34,7 +34,7 @@ Build forms in a drag-and-drop builder, publish them as shareable live events (e
 
 - **Drag-and-drop form builder** — 9 question types (short/long text, multiple choice, dropdown, yes/no, rating, NPS, number, date) plus section breaks, with autosave every 2 seconds.
 - **Conditional branching logic** — show or hide questions based on previous answers, evaluated client-side with zero round-trips.
-- **Forms → events** — a _form_ is the reusable template; an _event_ is one live instance with its own slug, QR code, status (`draft → active → paused → closed`), and isolated response set. One form can power many events.
+- **Forms → events** — a _form_ is the reusable template; an _event_ is one live instance with its own slug, downloadable QR code, status (`draft → active → paused → closed`), and isolated response set. One form can power many events.
 - **Public respondent view** — anyone with the link (`/r/<slug>`) can respond. No account needed. One-question-per-page or all-at-once.
 - **Real-time analytics** — KPI cards, a drop-off funnel, and per-question breakdowns that update live as responses come in, powered by Postgres Realtime. Includes a live "active now" presence counter.
 - **CSV export** — pull raw responses for any event.

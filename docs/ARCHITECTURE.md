@@ -27,7 +27,7 @@ This separation is load-bearing throughout the codebase: any query joining on `f
 
 1. **Build.** The builder lives at `/forms/[formId]/edit` as a full-screen surface (no dashboard chrome). A Zustand store holds the working form state; `@dnd-kit` powers the question palette and canvas. The store is **in-memory only** — to survive accidental refreshes mid-edit, autosave debounces changes and persists them via a Server Action roughly every 2 seconds.
 
-2. **Publish.** From the form detail view, the user creates an **event**: a slug, a status, and an optional schedule pointing at the form. Events carry a lifecycle — `draft → active → paused → closed` — and closing preserves history rather than deleting it. QR codes are generated client-side with `qrcode.react`.
+2. **Publish.** From the form detail view, the user creates an **event**: a slug, a status, and an optional schedule pointing at the form. Events carry a lifecycle — `draft → active → paused → closed` — and closing preserves history rather than deleting it. QR codes are generated client-side with `qrcode.react` and can be downloaded as an image.
 
 3. **Respond.** Public visitors load `/r/<slug>` through the **anonymous** Supabase client — no auth. The form renders one-question-per-page or all-at-once. Question visibility is computed entirely client-side (see [Conditional logic](#conditional-logic)), so answering a branching question is instant.
 
