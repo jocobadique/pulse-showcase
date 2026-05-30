@@ -67,6 +67,7 @@ Architected and built solo, **AI-assisted with [Claude Code](https://claude.com/
 A quick tour of the engineering decisions. For the full breakdown, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
 - **Security model is Row-Level Security, not application code.** Every table has RLS policies; the public respondent view reads through the anonymous client and can only see _active_ events. The service-role key never touches the client bundle.
+- **Public endpoints are abuse-hardened.** The anonymous submission route is rate-limited per IP and payload-bounded, CSV export neutralizes spreadsheet formula injection, and standard security headers (`X-Frame-Options`, HSTS, and more) ship by default.
 - **Server Components by default.** Client components are opt-in (`"use client"`) only where interactivity, browser APIs, or live polling are genuinely needed.
 - **Realtime is per-table Postgres publications.** Analytics dashboards subscribe to the `responses` table; channels are cleaned up on unmount to avoid leaks.
 - **Conditional logic lives in one pure function** (`conditional-evaluator.ts`) shared by both the builder preview and the public form — single source of truth, no duplicated branching rules.

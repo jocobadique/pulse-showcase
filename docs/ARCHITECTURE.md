@@ -31,7 +31,7 @@ This separation is load-bearing throughout the codebase: any query joining on `f
 
 3. **Respond.** Public visitors load `/r/<slug>` through the **anonymous** Supabase client — no auth. The form renders one-question-per-page or all-at-once. Question visibility is computed entirely client-side (see [Conditional logic](#conditional-logic)), so answering a branching question is instant.
 
-4. **Submit.** Answers POST to `/api/responses`. The route handler validates the payload with Zod and inserts into the `responses` table. RLS permits the insert only for *active* events. The insert is broadcast by the Postgres realtime publication to every subscribed analytics dashboard.
+4. **Submit.** Answers POST to `/api/responses`. The route handler validates the payload with Zod — bounded in size and answer count — rate-limits submissions per IP to resist spam, and inserts into the `responses` table. RLS permits the insert only for *active* events. The insert is broadcast by the Postgres realtime publication to every subscribed analytics dashboard.
 
 5. **Analyze.** The owner opens `/(dashboard)/events/[eventId]/analytics`. KPI cards, a drop-off funnel, and per-question distributions are computed by `analytics-helpers.ts`. An "active now" counter subscribes to `responses` inserts and maintains a sliding-window presence count. Raw rows live at `/responses` with CSV export via `/api/export/[eventId]`.
 
@@ -43,13 +43,13 @@ Next.js App Router, organized by trust boundary:
 | --- | --- | --- |
 | `app/page.tsx` | public | Marketing landing page |
 | `app/login`, `app/signup` | public | Auth entry; redirect to `/dashboard` |
-| `app/(dashboard)/*` | **required** (middleware) | Protected app shell — dashboard, forms, events, settings |
+| `app/(dashboard)/*` | **required** (proxy) | Protected app shell — dashboard, forms, events, settings |
 | `app/forms/[formId]/{edit,preview}` | required | Full-screen builder + preview |
 | `app/r/[slug]` | **public** | Respondent view — anon client, RLS-gated |
 | `app/api/*` | mixed | Route handlers: `/responses` (POST), `/export/[eventId]` (CSV) |
 | `app/auth/*` | — | OAuth + password-reset callback, sign-out |
 
-Protection for the `(dashboard)` group is enforced in `middleware.ts`; public routes are deliberately excluded.
+Protection for the `(dashboard)` group is enforced in `proxy.ts` (Next.js 16's renamed edge middleware); public routes are deliberately excluded.
 
 ## Data model
 
@@ -66,6 +66,7 @@ Source of truth is the SQL under `supabase/migrations/` (the generated TypeScrip
 | `007_enable_realtime_forms_events` | Realtime publication for `forms` + `events` |
 | `008_fix_responses_anon_insert` | Correct the anon insert policy for public submissions |
 | `009_event_is_active_check_fn` | Helper to gate inserts on event status |
+| `010_drop_anon_response_update` | Remove the unused public UPDATE policy on `responses` (tamper-prevention) |
 
 A notable decision: migration **005 snapshots the form schema onto the event at publish time.** That means editing a form later doesn't retroactively change the structure of responses already collected against a live event — historical data stays coherent.
 
@@ -77,6 +78,9 @@ Authorization is enforced in the database, not scattered through application cod
 - **The public respondent path uses the anonymous client** and can only `select` *active* events and `insert` responses to them — a malicious visitor cannot read another workspace's data or write to a closed event.
 - **The service-role key is server-only.** It never appears in a client bundle. Reaching for it on the client is treated as a design error.
 - **`requireSession()`** (cached per request) derives auth state from the Supabase session cookie for Server Components.
+- **The public submission endpoint is abuse-hardened.** It is rate-limited per IP and rejects oversized or over-long payloads, and anonymous clients can *insert* to active events but never *update* an existing response (an unused update policy was removed in migration 010).
+- **CSV export neutralizes spreadsheet formula injection.** Respondent answers beginning with `= + - @` are escaped so an attacker-supplied cell can't execute when an owner opens the export.
+- **Standard security headers ship globally** — `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS.
 
 ## Realtime
 
